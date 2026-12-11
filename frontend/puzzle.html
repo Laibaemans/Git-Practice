@@ -1,0 +1,552 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Puzzle Game | GameZone Arena</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: radial-gradient(circle at top, #291044, #090713 70%);
+    color: white;
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 500px;
+    text-align: center;
+    padding: 30px 18px;
+    background: rgba(25, 15, 40, 0.96);
+    border: 1px solid #a855f7;
+    border-radius: 22px;
+    box-shadow: 0 0 30px rgba(168, 85, 247, 0.3);
+    animation: appear 0.7s ease;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(25px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+h1 {
+    font-size: 32px;
+    color: #d8b4fe;
+    text-shadow: 0 0 15px #a855f7;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #c4b5d8;
+    margin-bottom: 20px;
+}
+
+.stats {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.stat {
+    background: #29183f;
+    border: 1px solid #7136a5;
+    padding: 12px 20px;
+    border-radius: 12px;
+    min-width: 110px;
+}
+
+.stat span {
+    display: block;
+    color: #c084fc;
+    margin-bottom: 5px;
+}
+
+.stat strong {
+    font-size: 22px;
+}
+
+.puzzle {
+    width: min(100%, 330px);
+    aspect-ratio: 1;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 9px;
+    padding: 10px;
+    background: #130d20;
+    border: 2px solid #a855f7;
+    border-radius: 15px;
+    box-shadow: 0 0 20px rgba(168, 85, 247, 0.25);
+}
+
+.tile {
+    border: 1px solid #c084fc;
+    border-radius: 10px;
+    background: linear-gradient(145deg, #9333ea, #581c87);
+    color: white;
+    font-size: 32px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+}
+
+.tile:hover:not(.empty) {
+    transform: scale(1.05);
+    box-shadow: 0 0 18px #c084fc;
+}
+
+.tile.empty {
+    background: #100b19;
+    border: 1px dashed #593c72;
+    box-shadow: none;
+    cursor: default;
+}
+
+#result {
+    min-height: 30px;
+    margin: 18px 0 10px;
+    color: #d8b4fe;
+    font-weight: bold;
+}
+
+button.action, .back-btn {
+    border: none;
+    padding: 12px 24px;
+    border-radius: 30px;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    margin: 6px;
+    background: linear-gradient(135deg, #9333ea, #6b21a8);
+    transition: 0.3s;
+    box-shadow: 0 0 12px rgba(168, 85, 247, 0.35);
+}
+
+button.action:hover, .back-btn:hover {
+    transform: translateY(-4px) scale(1.05);
+    box-shadow: 0 0 24px #a855f7;
+}
+
+#saveScoreBtn {
+    display: none;
+    background: linear-gradient(135deg, #059669, #047857);
+}
+
+#saveMessage {
+    color: #86efac;
+    margin-top: 10px;
+}
+
+@media(max-width: 400px) {
+    h1 { font-size: 26px; }
+    .container { padding: 22px 10px; }
+    .tile { font-size: 26px; }
+
+    .difficulty-box {
+    margin: 18px 0;
+}
+
+.difficulty-box h3 {
+    color: #d8b4fe;
+    margin-bottom: 10px;
+}
+
+.difficulty-btn {
+    padding: 9px 18px;
+    margin: 4px;
+    border: 2px solid #9333ea;
+    border-radius: 12px;
+    background: #29183f;
+    color: white;
+    cursor: pointer;
+}
+
+.difficulty-btn.active,
+.difficulty-btn:hover {
+    background: #9333ea;
+    box-shadow: 0 0 15px #a855f7;
+}
+}
+</style>
+    <link rel="stylesheet" href="css/game-ui.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🧩 Puzzle Game</h1>
+    <p class="subtitle">Arrange the numbers in the correct order!</p>
+
+    <div class="difficulty-box">
+    <h3>Choose Difficulty</h3>
+
+    <button class="difficulty-btn active"
+        onclick="changeDifficulty('easy', this)">
+        Easy
+    </button>
+
+    <button class="difficulty-btn"
+        onclick="changeDifficulty('medium', this)">
+        Medium
+    </button>
+
+    <button class="difficulty-btn"
+        onclick="changeDifficulty('hard', this)">
+        Hard
+    </button>
+</div>
+
+    <div class="game-shell-label"><span>ARCADE CHALLENGE</span><span>FOCUS • PLAY • IMPROVE</span></div>
+    <div class="stats">
+        <div class="stat">
+            <span>Moves</span>
+            <strong id="moves">0</strong>
+        </div>
+
+        <div class="stat">
+            <span>Time</span>
+            <strong id="time">0s</strong>
+        </div>
+    </div>
+
+    <div class="puzzle" id="puzzle"></div>
+
+    <h3 id="result">Arrange numbers from 1 to 8!</h3>
+
+    <button class="action" onclick="startGame()">New Puzzle</button>
+
+    <button class="action" id="saveScoreBtn" onclick="saveScore()">
+        Save My Score
+    </button>
+
+    <p id="saveMessage"></p>
+
+    <br>
+
+    <a href="index.html#games" class="back-btn">← Back to Games</a>
+
+</div>
+
+<script>
+
+const puzzle = document.getElementById("puzzle");
+const movesDisplay = document.getElementById("moves");
+const timeDisplay = document.getElementById("time");
+const result = document.getElementById("result");
+
+let difficulty = "easy";
+let gridSize = 3;
+let tiles = [];
+let moves = 0;
+let seconds = 0;
+let timer = null;
+let gameFinished = false;
+let saved = false;
+
+const difficultySettings = {
+    easy: 3,
+    medium: 4,
+    hard: 5
+};
+
+// Best score for each difficulty
+function getBestScore() {
+    return Number(
+        localStorage.getItem("puzzleBest_" + difficulty) || 0
+    );
+}
+
+// Change difficulty
+function changeDifficulty(level, button) {
+    difficulty = level;
+    gridSize = difficultySettings[level];
+
+    document.querySelectorAll(".difficulty-btn").forEach(btn => {
+        btn.classList.remove("active");
+    });
+
+    button.classList.add("active");
+
+    startGame();
+}
+
+// Get neighboring positions
+function getNeighbors(index) {
+    const neighbors = [];
+    const row = Math.floor(index / gridSize);
+    const col = index % gridSize;
+
+    if (row > 0) neighbors.push(index - gridSize);
+    if (row < gridSize - 1) neighbors.push(index + gridSize);
+    if (col > 0) neighbors.push(index - 1);
+    if (col < gridSize - 1) neighbors.push(index + 1);
+
+    return neighbors;
+}
+
+// Shuffle puzzle using valid moves
+function shufflePuzzle() {
+    const totalTiles = gridSize * gridSize;
+
+    tiles = [];
+
+    for (let i = 1; i < totalTiles; i++) {
+        tiles.push(i);
+    }
+
+    tiles.push(0);
+
+    let emptyIndex = totalTiles - 1;
+    let previousIndex = -1;
+
+    for (let i = 0; i < 300; i++) {
+        let neighbors = getNeighbors(emptyIndex);
+
+        // Avoid immediately reversing the previous move
+        let available = neighbors.filter(index => index !== previousIndex);
+
+        if (available.length === 0) {
+            available = neighbors;
+        }
+
+        const randomIndex = Math.floor(
+            Math.random() * available.length
+        );
+
+        const selectedIndex = available[randomIndex];
+
+        [tiles[emptyIndex], tiles[selectedIndex]] =
+            [tiles[selectedIndex], tiles[emptyIndex]];
+
+        previousIndex = emptyIndex;
+        emptyIndex = selectedIndex;
+    }
+
+    // Ensure puzzle is not already solved
+    if (checkWin()) {
+        shufflePuzzle();
+    }
+}
+
+// Draw puzzle
+function drawPuzzle() {
+    puzzle.innerHTML = "";
+
+    puzzle.style.gridTemplateColumns =
+        `repeat(${gridSize}, 1fr)`;
+
+    const totalTiles = gridSize * gridSize;
+
+    tiles.forEach((number, index) => {
+        const tile = document.createElement("button");
+
+        tile.className = number === 0
+            ? "tile empty"
+            : "tile";
+
+        tile.textContent = number === 0 ? "" : number;
+
+        tile.style.fontSize =
+            gridSize === 5 ? "20px" :
+            gridSize === 4 ? "25px" : "32px";
+
+        tile.disabled = number === 0 || gameFinished;
+
+        tile.addEventListener("click", () => {
+            moveTile(index);
+        });
+
+        puzzle.appendChild(tile);
+    });
+}
+
+// Start new game
+function startGame() {
+    clearInterval(timer);
+
+    gridSize = difficultySettings[difficulty];
+
+    moves = 0;
+    seconds = 0;
+    gameFinished = false;
+    saved = false;
+    document.getElementById("saveScoreBtn").style.display = "none";
+document.getElementById("saveMessage").textContent = "";
+
+    movesDisplay.textContent = moves;
+    timeDisplay.textContent = seconds;
+    result.textContent = "";
+
+    shufflePuzzle();
+    drawPuzzle();
+
+    startTimer();
+}
+
+// Timer
+function startTimer() {
+    clearInterval(timer);
+
+    timer = setInterval(() => {
+        if (!gameFinished) {
+            seconds++;
+            timeDisplay.textContent = seconds;
+        }
+    }, 1000);
+}
+
+// Move tile
+function moveTile(index) {
+    if (gameFinished) return;
+
+    const emptyIndex = tiles.indexOf(0);
+
+    if (!getNeighbors(emptyIndex).includes(index)) {
+        return;
+    }
+
+    [tiles[index], tiles[emptyIndex]] =
+        [tiles[emptyIndex], tiles[index]];
+
+    moves++;
+
+    movesDisplay.textContent = moves;
+
+    drawPuzzle();
+
+    if (checkWin()) {
+        finishGame();
+    }
+}
+
+// Check whether puzzle is solved
+function checkWin() {
+    const totalTiles = gridSize * gridSize;
+
+    return tiles.every((number, index) => {
+        return number === (index + 1) % totalTiles;
+    });
+}
+
+// Calculate score
+function calculateScore() {
+    const totalTiles = gridSize * gridSize;
+
+    const baseScore = {
+        easy: 1000,
+        medium: 2000,
+        hard: 3500
+    };
+
+    const score = baseScore[difficulty]
+        - (moves * 5)
+        - (seconds * 2);
+
+    return Math.max(10, score);
+}
+
+// Finish game
+function finishGame() {
+    gameFinished = true;
+    document.getElementById("saveScoreBtn").style.display = "inline-block";
+
+    clearInterval(timer);
+
+    const score = calculateScore();
+
+    result.innerHTML =
+        `🎉 Puzzle Completed!<br>
+         Difficulty: ${difficulty.toUpperCase()}<br>
+         Moves: ${moves}<br>
+         Time: ${seconds} seconds<br>
+         Score: ${score}`;
+
+    const oldBest = getBestScore();
+
+    if (score > oldBest) {
+        localStorage.setItem(
+            "puzzleBest_" + difficulty,
+            score
+        );
+
+        result.innerHTML += "<br>🏆 New Best Score!";
+    }
+
+    drawPuzzle();
+}
+
+// Save score in database
+async function saveScore() {
+    if (!gameFinished) {
+        alert("Please complete the puzzle first!");
+        return;
+    }
+
+    if (saved) {
+        alert("Your score has already been saved!");
+        return;
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    const gameId = params.get("game_id");
+
+    if (!gameId) {
+        alert("Game ID is missing!");
+        return;
+    }
+
+    const score = calculateScore();
+
+    const formData = new FormData();
+    formData.append("game_id", gameId);
+    formData.append("score", score);
+
+    try {
+        const response = await fetch(
+            "../backend/scores/save_score.php",
+            {
+                method: "POST",
+                body: formData,
+                credentials: "same-origin"
+            }
+        );
+
+        const data = await response.json();
+
+        if (data.success) {
+            saved = true;
+            alert("Your score has been saved successfully!");
+        } else {
+            alert(data.message || "Score could not be saved.");
+        }
+
+    } catch (error) {
+        console.error("Save score error:", error);
+        alert("Something went wrong while saving your score.");
+    }
+}
+
+// Start game when page loads
+startGame();
+
+</script>
+
+</body>
+</html>

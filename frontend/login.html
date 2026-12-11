@@ -1,0 +1,190 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | GameZone Arena</title>
+    <link rel="stylesheet" href="css/auth.css">
+
+    <style>
+        .google-login-btn {
+            width: 100%;
+            padding: 12px;
+            margin-top: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            background: #ffffff;
+            color: #333;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            box-sizing: border-box;
+            transition: 0.3s;
+        }
+
+        .google-login-btn:hover {
+            background: #f1f1f1;
+            transform: translateY(-2px);
+        }
+
+        .google-login-btn img {
+            width: 20px;
+            height: 20px;
+        }
+
+        .login-divider {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 18px 0 5px;
+            color: #999;
+            font-size: 13px;
+        }
+
+        .login-divider::before,
+        .login-divider::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: #777;
+            opacity: 0.4;
+        }
+    </style>
+</head>
+
+<body>
+
+    <a href="index.html" class="back-home">← Back to Home</a>
+
+    <div class="auth-container">
+        <div class="auth-box">
+
+            <h1>GameZone <span>Arena</span></h1>
+            <h2>Welcome Back!</h2>
+            <p class="subtitle">Login to continue your gaming journey.</p>
+
+            <form id="loginForm">
+
+                <div class="input-group">
+                    <label>Email Address</label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Enter your email"
+                        required>
+                </div>
+
+                <div class="input-group">
+                    <label>Password</label>
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Enter your password"
+                        required>
+                </div>
+
+                <div class="remember-me">
+                    <label>
+                        <input type="checkbox" name="remember_me" value="1">
+                        Remember Me
+                    </label>
+                </div>
+
+                <button type="submit" class="auth-btn" id="loginBtn">
+                    LOGIN
+                </button>
+
+                <p id="message"></p>
+
+            </form>
+
+            <div class="login-divider">OR</div>
+
+            <a href="../backend/auth/google-login.php"
+               class="google-login-btn">
+
+                <img
+                    src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg"
+                    alt="Google">
+
+                Continue with Google
+
+            </a>
+
+            <p class="switch-page">
+                Don't have an account?
+                <a href="signup.html">Create Account</a>
+            </p>
+
+        </div>
+    </div>
+
+    <script>
+
+        const loginForm = document.getElementById("loginForm");
+        const message = document.getElementById("message");
+        const loginBtn = document.getElementById("loginBtn");
+
+        loginForm.addEventListener("submit", async function(e) {
+
+            e.preventDefault();
+
+            message.textContent = "";
+            loginBtn.disabled = true;
+            loginBtn.textContent = "LOGGING IN...";
+
+            const formData = new FormData(loginForm);
+
+            try {
+
+                const response = await fetch(
+                    "../backend/auth/login.php",
+                    {
+                        method: "POST",
+                        body: formData
+                    }
+                );
+
+                const result = await response.json();
+
+                if (result.success) {
+
+                    message.style.color = "#00ff99";
+                    message.textContent = result.message;
+
+                    setTimeout(function() {
+                        window.location.href = result.redirect;
+                    }, 1000);
+
+                } else {
+
+                    message.style.color = "#ff5555";
+                    message.textContent = result.message;
+
+                }
+
+            } catch (error) {
+
+                message.style.color = "#ff5555";
+                message.textContent =
+                    "Server error! Please try again.";
+
+            }
+
+            loginBtn.disabled = false;
+            loginBtn.textContent = "LOGIN";
+
+        });
+
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,159 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Achievements | GameZone Arena</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/achievements.css">
+</head>
+
+<body class="achievements-page">
+
+    <header class="achievements-header">
+
+        <a href="index.html" class="achievement-brand">
+            GAMEZONE <span>ARENA</span>
+        </a>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="friends.html">Friends</a>
+            <a href="achievements.html" class="active">Achievements</a>
+        </nav>
+
+        <a href="index.html" class="back-home">
+            Back to Home
+        </a>
+
+    </header>
+
+
+    <main class="achievements-container">
+
+        <section class="achievement-hero">
+
+            <div class="achievement-tag">
+                YOUR GAMING JOURNEY
+            </div>
+
+            <h1>
+                Achievements <span>& Badges</span>
+            </h1>
+
+            <p>
+                Complete games, unlock rewards and become a GameZone champion.
+            </p>
+
+        </section>
+
+
+        <!-- PLAYER STATS -->
+
+        <section class="achievement-stats">
+
+            <div class="achievement-stat-card">
+
+                <div class="stat-icon">⚡</div>
+
+                <div>
+                    <p>Total XP</p>
+                    <h2 id="totalXP">0</h2>
+                </div>
+
+            </div>
+
+
+            <div class="achievement-stat-card">
+
+                <div class="stat-icon">🏆</div>
+
+                <div>
+                    <p>Unlocked Badges</p>
+                    <h2 id="unlockedCount">0</h2>
+                </div>
+
+            </div>
+
+
+            <div class="achievement-stat-card">
+
+                <div class="stat-icon">🔒</div>
+
+                <div>
+                    <p>Locked Badges</p>
+                    <h2 id="lockedCount">0</h2>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PROGRESS -->
+
+        <section class="achievement-progress">
+
+            <div class="progress-heading">
+
+                <div>
+                    <h2>Your Collection</h2>
+                    <p id="progressText">0 of 3 achievements unlocked</p>
+                </div>
+
+                <span id="progressPercentage">0%</span>
+
+            </div>
+
+            <div class="progress-track">
+                <div id="progressBar" class="progress-fill"></div>
+            </div>
+
+        </section>
+
+
+        <!-- BADGES -->
+
+        <section class="achievement-section">
+
+            <div class="achievement-section-heading">
+
+                <div>
+                    <span class="section-label">YOUR REWARDS</span>
+                    <h2>All Achievements</h2>
+                </div>
+
+                <span class="badge-count" id="badgeCount">0 Badges</span>
+
+            </div>
+
+
+            <div id="achievementsGrid" class="achievements-grid">
+
+                <div class="achievement-loading">
+                    Loading achievements...
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <div id="achievementMessage" class="achievement-message"></div>
+
+    </main>
+
+
+    <footer class="achievements-footer">
+        © 2026 GameZone Arena. All Rights Reserved.
+    </footer>
+
+
+    <script src="js/achievements.js"></script>
+
+</body>
+</html>

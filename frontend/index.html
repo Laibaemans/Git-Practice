@@ -1,0 +1,764 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090b18">
+
+  <title>GameZone Arena | Play Beyond Limits</title>
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <!-- HEADER -->
+  <header class="site-header">
+
+    <a class="brand" href="index.html" aria-label="GameZone Arena home">
+
+      <span class="brand-mark">G<span>✦</span></span>
+
+      <span>
+        GAMEZONE <b>ARENA</b>
+        <small>PLAY BEYOND LIMITS</small>
+      </span>
+
+    </a>
+
+   <nav class="desktop-nav" aria-label="Main navigation">
+
+    <a class="active" href="index.html">Discover</a>
+    <a href="#games">Games</a>
+    <a href="#onlinePlayers">Online Players</a>
+    <a href="leaderboard.html">Leaderboard</a>
+    <a href="friends.html">Friends</a>
+    <a href="achievements.html">Achievements</a>
+
+</nav>
+    </nav>
+
+    <div class="header-actions">
+
+      <a class="header-login" href="login.html">Log in</a>
+
+      <a class="header-signup" href="signup.html">
+        Join arena <span>↗</span>
+      </a>
+
+      <button
+        class="menu-toggle"
+        id="menuToggle"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="sideDrawer">
+
+        <i></i>
+        <i></i>
+        <i></i>
+
+      </button>
+
+    </div>
+
+  </header>
+
+
+  <!-- SIDE DRAWER -->
+  <div class="drawer-scrim" id="drawerScrim"></div>
+
+  <aside class="side-drawer" id="sideDrawer" aria-hidden="true">
+
+    <div class="drawer-head">
+
+      <a class="brand" href="index.html">
+
+        <span class="brand-mark">G<span>✦</span></span>
+
+        <span>
+          GAMEZONE <b>ARENA</b>
+          <small>PLAYER MENU</small>
+        </span>
+
+      </a>
+
+      <button class="drawer-close" id="drawerClose" aria-label="Close menu">
+        ×
+      </button>
+
+    </div>
+
+    <p class="drawer-label">YOUR SPACE</p>
+
+    <a class="drawer-link" href="profile.html">
+      <span>◉</span> My profile <b>↗</b>
+    </a>
+
+    <a class="drawer-link" href="#onlinePlayers">
+      <span>●</span> Online players <b>↗</b>
+    </a>
+
+    <a class="drawer-link" href="leaderboard.html">
+      <span>♛</span> Leaderboard <b>↗</b>
+    </a>
+
+    <a class="drawer-link" href="#about">
+      <span>ⓘ</span> About GameZone <b>↗</b>
+    </a>
+
+    <div class="drawer-divider"></div>
+
+    <p class="drawer-label">ACCOUNT</p>
+
+    <a class="drawer-link" href="login.html">
+      <span>⇥</span> Log in <b>↗</b>
+    </a>
+
+    <a class="drawer-link" href="signup.html">
+      <span>＋</span> Create account <b>↗</b>
+    </a>
+
+    <div class="drawer-note">
+      <span class="status-dot"></span>
+      ARENA SYSTEM ONLINE
+    </div>
+
+  </aside>
+
+
+  <main>
+
+    <!-- HERO SECTION -->
+    <section class="hero-shell">
+
+      <div class="hero-copy">
+
+        <div class="eyebrow">
+          <span class="pulse-dot"></span>
+          THE NEXT LEVEL STARTS HERE
+        </div>
+
+        <h1>
+          ENTER THE<br>
+          <span>GAMEVERSE.</span>
+        </h1>
+
+        <p class="hero-description">
+          Sharpen your skills. Chase new high scores.
+          Make every round count in your own gaming arena.
+        </p>
+
+        <div class="hero-actions">
+
+          <a class="primary-cta" href="#games">
+            Explore games <span>→</span>
+          </a>
+
+          <a class="secondary-cta" href="leaderboard.html">
+            View leaderboard <span>↗</span>
+          </a>
+
+        </div>
+
+        <div class="hero-proof">
+
+          <div class="proof-avatars">
+            <span>🎮</span>
+            <span>🏆</span>
+            <span>⚡</span>
+          </div>
+
+          <p>
+            <b>5 arcade experiences</b>
+            <br>
+            <small>One arena. Endless challenges.</small>
+          </p>
+
+        </div>
+
+      </div>
+
+
+      <div class="hero-art" aria-label="Featured racing game">
+
+        <div class="art-grid"></div>
+
+        <div class="art-orbit orbit-one"></div>
+        <div class="art-orbit orbit-two"></div>
+
+        <div class="art-tag">
+          <span class="pulse-dot"></span>
+          FEATURED MODE
+        </div>
+
+        <div class="speed-lines"></div>
+
+        <img
+          src="images/racing.jpg"
+          alt="Racing game preview"
+          class="hero-car-art">
+
+        <div class="art-caption">
+
+          <div>
+            <small>THIS WEEK'S SPOTLIGHT</small>
+            <h2>NEON RUSH</h2>
+          </div>
+
+          <a href="racing.html?game_id=3" aria-label="Play racing game">
+            ↗
+          </a>
+
+        </div>
+
+        <div class="floating-chip chip-top">
+          ⚡ REFLEX TEST
+        </div>
+
+        <div class="floating-chip chip-bottom">
+          01 / 05
+          <span>ARCADE COLLECTION</span>
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- QUICK STATS -->
+    <section class="quick-stats" aria-label="Arena highlights">
+
+      <div class="stat-tile">
+
+        <span class="stat-icon purple">▦</span>
+
+        <div>
+          <strong>05</strong>
+          <small>ARCADE GAMES</small>
+        </div>
+
+      </div>
+
+      <div class="stat-tile">
+
+        <span class="stat-icon cyan">♛</span>
+
+        <div>
+          <strong>TOP</strong>
+          <small>CHASE YOUR RANK</small>
+        </div>
+
+      </div>
+
+      <div class="stat-tile">
+
+        <span class="stat-icon pink">✦</span>
+
+        <div>
+          <strong>∞</strong>
+          <small>WAYS TO IMPROVE</small>
+        </div>
+
+      </div>
+
+      <a class="stat-link" href="leaderboard.html">
+        See who's leading <span>→</span>
+      </a>
+
+    </section>
+
+
+    <!-- ONLINE PLAYERS SECTION -->
+    <section class="online-section" id="onlinePlayers">
+
+      <div class="section-heading">
+
+        <div>
+
+          <div class="eyebrow">PLAY TOGETHER</div>
+
+          <h2>
+            Players <span>online.</span>
+          </h2>
+
+          <p>
+            See who's currently exploring the arena.
+          </p>
+
+        </div>
+
+        <div class="online-count">
+
+          <span class="online-indicator"></span>
+
+          <strong id="onlineCount">0</strong>
+
+          <small>OTHER PLAYERS ONLINE</small>
+
+        </div>
+
+      </div>
+
+
+      <div class="online-player-list" id="onlinePlayerList">
+
+        <p class="online-message">
+          Loading online players...
+        </p>
+
+      </div>
+
+    </section>
+
+
+    <!-- GAMES SECTION -->
+    <section class="games-section" id="games">
+
+      <div class="section-heading">
+
+        <div>
+
+          <div class="eyebrow">PICK YOUR CHALLENGE</div>
+
+          <h2>
+            Choose your <span>arena.</span>
+          </h2>
+
+          <p>
+            Different skills. Different challenges.
+            What's your next high score?
+          </p>
+
+        </div>
+
+        <div class="game-count">
+          01 — 05
+          <span>GAMES AVAILABLE</span>
+        </div>
+
+      </div>
+
+
+      <div class="game-grid">
+
+        <!-- GAME 1 -->
+        <article class="game-card game-featured">
+
+          <a class="game-image-wrap" href="racing.html?game_id=3">
+
+            <img src="images/racing.jpg" alt="Racing game">
+
+            <span class="game-category">
+              ARCADE / REFLEX
+            </span>
+
+            <span class="image-play">
+              PLAY ↗
+            </span>
+
+          </a>
+
+          <div class="game-card-info">
+
+            <div>
+              <h3>Neon Racing</h3>
+              <p>Dodge traffic. Own the road.</p>
+            </div>
+
+            <span class="game-number">01</span>
+
+          </div>
+
+        </article>
+
+
+        <!-- GAME 2 -->
+        <article class="game-card">
+
+          <a class="game-image-wrap" href="memory.html?game_id=1">
+
+            <img src="images/memory.jpg" alt="Memory game">
+
+            <span class="game-category">
+              BRAIN / FOCUS
+            </span>
+
+            <span class="image-play">
+              PLAY ↗
+            </span>
+
+          </a>
+
+          <div class="game-card-info">
+
+            <div>
+              <h3>Memory Matrix</h3>
+              <p>Train your focus and recall.</p>
+            </div>
+
+            <span class="game-number">02</span>
+
+          </div>
+
+        </article>
+
+
+        <!-- GAME 3 -->
+        <article class="game-card">
+
+          <a class="game-image-wrap" href="quiz.html?game_id=2">
+
+            <img src="images/Quiz.jpg" alt="Quiz game">
+
+            <span class="game-category">
+              TRIVIA / KNOWLEDGE
+            </span>
+
+            <span class="image-play">
+              PLAY ↗
+            </span>
+
+          </a>
+
+          <div class="game-card-info">
+
+            <div>
+              <h3>Quiz Showdown</h3>
+              <p>Think fast. Get it right.</p>
+            </div>
+
+            <span class="game-number">03</span>
+
+          </div>
+
+        </article>
+
+
+        <!-- GAME 4 -->
+        <article class="game-card">
+
+          <a class="game-image-wrap" href="snake.html?game_id=4">
+
+            <img src="images/snake.jpg" alt="Snake game">
+
+            <span class="game-category">
+              ARCADE / CLASSIC
+            </span>
+
+            <span class="image-play">
+              PLAY ↗
+            </span>
+
+          </a>
+
+          <div class="game-card-info">
+
+            <div>
+              <h3>Snake X</h3>
+              <p>Keep growing. Avoid the edge.</p>
+            </div>
+
+            <span class="game-number">04</span>
+
+          </div>
+
+        </article>
+
+
+        <!-- GAME 5 -->
+        <article class="game-card">
+
+          <a class="game-image-wrap" href="puzzle.html?game_id=5">
+
+            <img src="images/puzzle.jpg" alt="Puzzle game">
+
+            <span class="game-category">
+              PUZZLE / LOGIC
+            </span>
+
+            <span class="image-play">
+              PLAY ↗
+            </span>
+
+          </a>
+
+          <div class="game-card-info">
+
+            <div>
+              <h3>Tile Tactics</h3>
+              <p>Put every piece in its place.</p>
+            </div>
+
+            <span class="game-number">05</span>
+
+          </div>
+
+        </article>
+
+      </div>
+
+    </section>
+
+    <!-- GAMING MEDIA GALLERY -->
+<section class="media-section" id="media">
+
+    <div class="section-heading">
+        <div>
+            <div class="eyebrow">EXPLORE THE ARENA</div>
+            <h2>Inside the <span>gameverse.</span></h2>
+            <p>Explore gaming moments, visuals and highlights.</p>
+        </div>
+    </div>
+
+    <div class="media-grid">
+
+        <!-- Featured Video -->
+        <article class="media-card media-video">
+            <video controls poster="images/racing.jpg">
+                <source src="videos/arena-showcase.mp4" type="video/mp4">
+                Your browser does not support video.
+            </video>
+
+            <div class="media-caption">
+                <span>FEATURED VIDEO</span>
+                <h3>Arena Highlights</h3>
+            </div>
+        </article>
+
+        <!-- Image 1 -->
+        <article class="media-card">
+            <img src="images/memory.jpg" alt="Memory game">
+            <div class="media-caption">
+                <span>BRAIN CHALLENGE</span>
+                <h3>Memory Matrix</h3>
+            </div>
+        </article>
+
+        <!-- Image 2 -->
+        <article class="media-card">
+            <img src="images/racing.jpg" alt="Racing game">
+            <div class="media-caption">
+                <span>ARCADE RACING</span>
+                <h3>Neon Racing</h3>
+            </div>
+        </article>
+
+        <!-- Image 3 -->
+        <article class="media-card">
+            <img src="images/Quiz.jpg" alt="Quiz game">
+            <div class="media-caption">
+                <span>TEST YOUR KNOWLEDGE</span>
+                <h3>Quiz Showdown</h3>
+            </div>
+        </article>
+
+        <!-- Image 4 -->
+        <article class="media-card">
+            <img src="images/puzzle.jpg" alt="Puzzle game">
+            <div class="media-caption">
+                <span>LOGIC CHALLENGE</span>
+                <h3>Tile Tactics</h3>
+            </div>
+        </article>
+
+    </div>
+
+</section>
+
+    <!-- LEADERBOARD BANNER -->
+    <section class="leaderboard-banner">
+
+      <div class="banner-emblem">♛</div>
+
+      <div>
+
+        <div class="eyebrow">
+          THE ARENA NEVER SLEEPS
+        </div>
+
+        <h2>
+          Make your score <span>count.</span>
+        </h2>
+
+        <p>
+          Play a round, save your score and climb the leaderboard.
+        </p>
+
+      </div>
+
+      <a href="leaderboard.html" class="primary-cta">
+        View rankings <span>→</span>
+      </a>
+
+    </section>
+
+
+    <!-- ABOUT SECTION -->
+
+<!-- ABOUT SECTION -->
+<section class="about-section" id="about">
+
+  <div class="eyebrow">ABOUT THE ARENA</div>
+
+  <h2>
+    Built for the <span>next high score.</span>
+  </h2>
+
+  <p>
+    GameZone Arena is a gaming platform where players can
+    enjoy exciting arcade games, challenge their skills,
+    track their scores and compete for top rankings.
+    Every game brings a new opportunity to improve and
+    achieve something better.
+  </p>
+
+  <div class="about-highlights">
+
+    <div class="about-highlight">
+      <strong>05</strong>
+      <span>Exciting Games</span>
+    </div>
+
+    <div class="about-highlight">
+      <strong>♛</strong>
+      <span>Player Rankings</span>
+    </div>
+
+    <div class="about-highlight">
+      <strong>✦</strong>
+      <span>Track Progress</span>
+    </div>
+
+  </div>
+
+</section>
+
+  </main>
+
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+
+    <a class="brand" href="index.html">
+
+      <span class="brand-mark">G<span>✦</span></span>
+
+      <span>
+        GAMEZONE <b>ARENA</b>
+        <small>PLAY BEYOND LIMITS</small>
+      </span>
+
+    </a>
+
+    <p>
+      © 2026 GameZone Arena. All rights reserved.
+    </p>
+
+    <a
+      href="#top"
+      onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">
+
+      Back to top ↑
+
+    </a>
+
+  </footer>
+
+
+  <!-- LIVE CHAT BUTTON -->
+  <button
+    class="chat-launcher"
+    id="chatLauncher"
+    type="button"
+    aria-label="Open Arena Live Chat">
+
+    <span class="chat-launcher-pulse"></span>
+    ✦ <b>LIVE CHAT</b>
+
+  </button>
+
+
+  <!-- LIVE CHAT WINDOW -->
+  <section
+    class="arena-chat"
+    id="arenaChat"
+    aria-label="Arena live chat"
+    aria-hidden="true">
+
+    <header class="chat-head">
+
+      <div>
+
+        <span class="chat-live-dot"></span>
+
+        <strong>ARENA LIVE CHAT</strong>
+
+        <small>Talk with other players</small>
+
+      </div>
+
+      <button
+        type="button"
+        id="chatClose"
+        aria-label="Close chat">
+
+        ×
+
+      </button>
+
+    </header>
+
+
+    <div class="chat-login-note" id="chatLoginNote">
+
+      Log in to join the conversation.
+
+      <a href="login.html">Log in</a>
+
+    </div>
+
+
+    <div class="chat-messages" id="chatMessages" aria-live="polite">
+
+      <p class="chat-empty">
+        Loading arena messages…
+      </p>
+
+    </div>
+
+
+    <form class="chat-compose" id="chatForm">
+
+      <input
+        id="chatInput"
+        name="message"
+        maxlength="500"
+        placeholder="Write a message…"
+        autocomplete="off"
+        aria-label="Chat message">
+
+      <button type="submit" aria-label="Send message">
+        ➤
+      </button>
+
+    </form>
+
+
+    <p class="chat-status" id="chatStatus">
+      Be respectful. Never share private information.
+    </p>
+
+  </section>
+
+
+  <!-- JAVASCRIPT FILES -->
+  <script src="js/script.js"></script>
+  <script src="js/chat.js"></script>
+  <script src="js/online.js"></script>
+
+</body>
+</html>

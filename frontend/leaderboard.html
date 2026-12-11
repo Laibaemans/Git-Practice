@@ -1,0 +1,392 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leaderboard | GameZone Arena</title>
+    <link rel="stylesheet" href="css/pages.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background:
+                radial-gradient(circle at top left, #32145b, transparent 40%),
+                radial-gradient(circle at bottom right, #1d164a, transparent 40%),
+                #0c0918;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background: rgba(20, 14, 38, 0.85);
+            border-bottom: 1px solid rgba(168, 85, 247, 0.3);
+        }
+
+        .topbar h2 {
+            color: white;
+        }
+
+        .topbar h2 span {
+            color: #c084fc;
+        }
+
+        .topbar a {
+            color: white;
+            text-decoration: none;
+            padding: 11px 23px;
+            border-radius: 25px;
+            background: #7928ca;
+            transition: 0.3s;
+        }
+
+        .topbar a:hover {
+            background: #a855f7;
+            box-shadow: 0 0 20px #a855f7;
+            transform: translateY(-3px);
+        }
+
+        .leaderboard-container {
+            max-width: 1000px;
+            margin: 55px auto;
+            padding: 20px;
+        }
+
+        .leaderboard-heading {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .leaderboard-heading h1 {
+            font-size: 38px;
+            margin-bottom: 12px;
+            background: linear-gradient(90deg, #facc15, #d8b4fe, #a855f7);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .leaderboard-heading p {
+            color: #b8a9d4;
+        }
+
+        .trophy {
+            font-size: 55px;
+            margin-bottom: 10px;
+            animation: float 2s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .leaderboard-panel {
+            background: rgba(30, 22, 50, 0.85);
+            border: 1px solid rgba(168, 85, 247, 0.35);
+            border-radius: 22px;
+            padding: 25px;
+            box-shadow: 0 0 35px rgba(126, 34, 206, 0.15);
+            overflow-x: auto;
+        }
+
+        .leaderboard-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0 12px;
+            min-width: 550px;
+        }
+
+        .leaderboard-table th {
+            color: #c4b5fd;
+            padding: 15px;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .leaderboard-table td {
+            padding: 19px 15px;
+            text-align: center;
+            background: #251b3c;
+            color: #f3e8ff;
+            font-weight: 600;
+        }
+
+        .leaderboard-table td:first-child {
+            border-radius: 12px 0 0 12px;
+        }
+
+        .leaderboard-table td:last-child {
+            border-radius: 0 12px 12px 0;
+        }
+
+        .leaderboard-table tbody tr {
+            transition: 0.3s ease;
+            animation: slideIn 0.5s ease both;
+        }
+
+        .leaderboard-table tbody tr:hover td {
+            background: #3b2460;
+            box-shadow: 0 0 15px rgba(168, 85, 247, 0.25);
+        }
+
+        .leaderboard-table tbody tr:first-child td {
+            background: linear-gradient(90deg, #594017, #49351c);
+            color: #ffe08a;
+        }
+
+        .leaderboard-table tbody tr:nth-child(2) td {
+            background: #34334a;
+            color: #e2e8f0;
+        }
+
+        .leaderboard-table tbody tr:nth-child(3) td {
+            background: #49302a;
+            color: #ffd0a1;
+        }
+
+        .player-name {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .score-value {
+            color: #d8b4fe;
+            font-size: 18px;
+        }
+
+        .empty-message {
+            color: #c4b5fd;
+            padding: 25px;
+            text-align: center;
+        }
+
+        #leaderboardMessage {
+            text-align: center;
+            color: #fca5a5;
+            margin-top: 15px;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+ @media(max-width: 600px) {
+    .leaderboard-container {
+        margin: 30px auto;
+        padding: 12px;
+    }
+
+    .leaderboard-heading h1 {
+        font-size: 28px;
+    }
+
+    .leaderboard-panel {
+        padding: 12px;
+    }
+}
+
+/* Player Profile Links */
+.leaderboard-table td .player-profile-link,
+.leaderboard-table td .player-profile-link:visited,
+.leaderboard-table td .player-profile-link:active {
+    color: inherit !important;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.leaderboard-table td .player-profile-link:hover {
+    color: inherit !important;
+    text-decoration: underline;
+}
+.my-rank-card {
+    max-width: 450px;
+    margin: 0 auto 25px;
+    padding: 22px;
+    text-align: center;
+    background: linear-gradient(135deg, #29183f, #49302a);
+    border: 1px solid #a855f7;
+    border-radius: 18px;
+    box-shadow: 0 0 20px rgba(168, 85, 247, 0.2);
+}
+
+.my-rank-card h3 {
+    color: #d8b4fe;
+    margin-bottom: 12px;
+}
+
+#myRankValue {
+    color: #facc15;
+    font-size: 28px;
+    font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+    <nav class="topbar">
+        <h2>GameZone <span>Arena</span></h2>
+        <a href="index.html">Home</a>
+    </nav>
+
+    <main class="leaderboard-container">
+
+        <div class="leaderboard-heading">
+            <div class="trophy">🏆</div>
+            <h1>Global Leaderboard</h1>
+            <p>Compete with players and become the ultimate champion!</p>
+        </div>
+
+        <div class="my-rank-card" id="myRankCard">
+    <h3>⭐ Your Global Rank</h3>
+    <p id="myRankValue">Loading...</p>
+</div>
+
+        <div class="leaderboard-panel">
+
+            <table class="leaderboard-table">
+
+                <thead>
+                    <tr>
+                        <th>Rank</th>
+                        <th>Player</th>
+                        <th>Games Played</th>
+                        <th>Total Score</th>
+                    </tr>
+                </thead>
+
+                <tbody id="leaderboardBody">
+                    <tr>
+                        <td colspan="4" class="empty-message">
+                            Loading champions...
+                        </td>
+                    </tr>
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <p id="leaderboardMessage"></p>
+
+    </main>
+
+    <script>
+
+        async function loadLeaderboard() {
+
+            const tbody = document.getElementById("leaderboardBody");
+            const message = document.getElementById("leaderboardMessage");
+            const myRankValue = document.getElementById("myRankValue");
+
+            try {
+
+                const response = await fetch("../backend/scores/leaderboard.php");
+                const result = await response.json();
+                if (result.my_rank !== null) {
+    myRankValue.textContent = "#" + result.my_rank;
+} else {
+    myRankValue.textContent = "Please login to see your rank";
+}
+
+                if (!response.ok || !result.success) {
+                    throw new Error(result.message || "Unable to load leaderboard.");
+                }
+
+                tbody.innerHTML = "";
+
+                if (result.leaderboard.length === 0) {
+
+                    const row = document.createElement("tr");
+                    const cell = document.createElement("td");
+
+                    cell.colSpan = 4;
+                    cell.className = "empty-message";
+                    cell.textContent = "🎮 No scores yet. Be the first champion!";
+
+                    row.appendChild(cell);
+                    tbody.appendChild(row);
+
+                    return;
+                }
+
+                result.leaderboard.forEach((player, index) => {
+
+                    const row = document.createElement("tr");
+
+                    const rank = document.createElement("td");
+                    const name = document.createElement("td");
+                    const games = document.createElement("td");
+                    const score = document.createElement("td");
+
+                    const medals = ["🥇", "🥈", "🥉"];
+
+                    rank.textContent = medals[index] || "#" + (index + 1);
+
+                    const nameLink = document.createElement("a");
+
+nameLink.className = "player-profile-link";
+nameLink.textContent = player.username;
+
+nameLink.href =
+    "profile.html?id=" + encodeURIComponent(player.id);
+
+name.appendChild(nameLink);
+
+                    games.textContent = player.games_played;
+
+                    score.textContent = player.total_score;
+                    score.className = "score-value";
+
+                    row.append(rank, name, games, score);
+
+                    tbody.appendChild(row);
+
+                });
+
+            } catch (error) {
+
+                tbody.innerHTML = "";
+
+                const row = document.createElement("tr");
+                const cell = document.createElement("td");
+
+                cell.colSpan = 4;
+                cell.textContent = "Unable to load leaderboard.";
+
+                row.appendChild(cell);
+                tbody.appendChild(row);
+
+                message.textContent = error.message;
+
+            }
+
+        }
+
+        loadLeaderboard();
+
+    </script>
+
+</body>
+</html>

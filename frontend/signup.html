@@ -1,0 +1,127 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Signup | GameZone Arena</title>
+    <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+
+    <a href="index.html" class="back-home">← Back to Home</a>
+
+    <div class="auth-container">
+        <div class="auth-box">
+
+            <h1>GameZone <span>Arena</span></h1>
+            <h2>Create Account</h2>
+            <p class="subtitle">Join the arena and start playing!</p>
+
+            <form id="signupForm">
+
+                <div class="input-group">
+                    <label>Username</label>
+                    <input type="text" id="username"
+                           name="username"
+                           placeholder="Choose a username" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Email Address</label>
+                    <input type="email" id="email"
+                           name="email"
+                           placeholder="Enter your email" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Password</label>
+                    <input type="password" id="password"
+                           name="password"
+                           placeholder="Create a password"
+                           minlength="8" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Confirm Password</label>
+                    <input type="password" id="confirm_password"
+                           name="confirm_password"
+                           placeholder="Confirm your password"
+                           minlength="8" required>
+                </div>
+
+                <button type="submit" class="auth-btn" id="signupBtn">
+                    CREATE ACCOUNT
+                </button>
+
+                <p id="message"></p>
+
+            </form>
+
+            <p class="switch-page">
+                Already have an account?
+                <a href="login.html">Login Now</a>
+            </p>
+
+        </div>
+    </div>
+
+    <script>
+
+        const signupForm = document.getElementById("signupForm");
+        const message = document.getElementById("message");
+        const signupBtn = document.getElementById("signupBtn");
+
+        signupForm.addEventListener("submit", async function(e) {
+
+            e.preventDefault();
+
+            message.textContent = "";
+            signupBtn.disabled = true;
+            signupBtn.textContent = "CREATING ACCOUNT...";
+
+            const formData = new FormData(signupForm);
+
+            try {
+
+                const response = await fetch(
+                    "../backend/auth/register.php",
+                    {
+                        method: "POST",
+                        body: formData
+                    }
+                );
+
+                const result = await response.json();
+
+                message.textContent = result.message;
+
+                if (result.success) {
+
+                    message.style.color = "#00ff99";
+                    signupForm.reset();
+
+                } else {
+
+                    message.style.color = "#ff5555";
+
+                }
+
+            } catch (error) {
+
+                message.textContent =
+                    "Server error! Please try again.";
+
+                message.style.color = "#ff5555";
+
+            }
+
+            signupBtn.disabled = false;
+            signupBtn.textContent = "CREATE ACCOUNT";
+
+        });
+
+    </script>
+
+</body>
+</html>

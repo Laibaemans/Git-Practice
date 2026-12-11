@@ -1,0 +1,513 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Game | GameZone Arena</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: radial-gradient(circle at top, #32145b, #100d1c 65%);
+            color: white;
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .quiz-container {
+            width: 90%;
+            max-width: 700px;
+            background: rgba(35, 23, 57, 0.95);
+            padding: 30px;
+            border-radius: 22px;
+            border: 1px solid #8b5cf6;
+            box-shadow: 0 0 35px rgba(139, 92, 246, 0.3);
+            text-align: center;
+            animation: appear 0.6s ease;
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            color: #d8b4fe;
+            font-size: 32px;
+        }
+
+        .quiz-info {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin: 25px 0;
+            flex-wrap: wrap;
+        }
+
+        .info-box {
+            background: #45236b;
+            padding: 12px 18px;
+            border-radius: 12px;
+            flex: 1;
+        }
+
+        #question {
+            font-size: 23px;
+            margin: 30px 0;
+            line-height: 1.5;
+        }
+
+        .options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .option {
+            background: #29183f;
+            border: 2px solid #7541b8;
+            color: white;
+            padding: 16px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        .option:hover:not(:disabled) {
+            background: #7135ad;
+            transform: translateY(-4px);
+            box-shadow: 0 0 15px #a855f7;
+        }
+
+        .option.correct {
+            background: #166534;
+            border-color: #22c55e;
+        }
+
+        .option.wrong {
+            background: #991b1b;
+            border-color: #ef4444;
+        }
+
+        .option:disabled {
+            cursor: not-allowed;
+            opacity: 1;
+        }
+
+        .main-button {
+            margin-top: 25px;
+            padding: 13px 30px;
+            border: none;
+            border-radius: 25px;
+            background: linear-gradient(135deg, #9333ea, #6d28d9);
+            color: white;
+            font-weight: bold;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .main-button:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 0 22px #a855f7;
+        }
+
+        .main-button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        #feedback {
+            min-height: 25px;
+            margin-top: 20px;
+        }
+
+        #result {
+            font-size: 25px;
+            color: #d8b4fe;
+            margin: 25px 0;
+        }
+
+        .back-link {
+            display: block;
+            margin-top: 25px;
+            color: #c084fc;
+            text-decoration: none;
+        }
+
+        .back-link:hover {
+            color: white;
+        }
+
+        @media(max-width: 500px) {
+            .options {
+                grid-template-columns: 1fr;
+            }
+
+            .quiz-container {
+                padding: 20px;
+            }
+
+            #question {
+                font-size: 19px;
+            }
+
+            .difficulty-box {
+    margin: 20px 0;
+}
+
+.difficulty-btn {
+    padding: 10px 22px;
+    margin: 5px;
+    border: 2px solid #9333ea;
+    border-radius: 12px;
+    background: #29183f;
+    color: white;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.difficulty-btn.active,
+.difficulty-btn:hover {
+    background: #9333ea;
+    box-shadow: 0 0 15px #a855f7;
+}
+        }
+    </style>
+    <link rel="stylesheet" href="css/game-ui.css">
+</head>
+
+<body>
+
+    <div class="quiz-container">
+
+        <h1>🧠 Quiz Challenge</h1>
+        <p>Test your knowledge and earn points!</p>
+
+        <div class="difficulty-box">
+    <h3>Choose Difficulty</h3>
+
+    <button class="difficulty-btn active"
+        onclick="changeDifficulty('easy', this)">
+        Easy
+    </button>
+
+    <button class="difficulty-btn"
+        onclick="changeDifficulty('medium', this)">
+        Medium
+    </button>
+
+    <button class="difficulty-btn"
+        onclick="changeDifficulty('hard', this)">
+        Hard
+    </button>
+</div>
+
+    <div class="game-shell-label"><span>ARCADE CHALLENGE</span><span>FOCUS • PLAY • IMPROVE</span></div>
+        <div class="quiz-info">
+            <div class="info-box">
+                Question: <span id="questionNumber">1</span>/10
+            </div>
+
+            <div class="info-box">
+                Score: <span id="score">0</span>
+            </div>
+
+            <div class="info-box">
+                Time: <span id="timer">15</span>s
+            </div>
+        </div>
+
+        <h2 id="question">Loading question...</h2>
+
+        <div class="options" id="options"></div>
+
+        <p id="feedback"></p>
+
+        <button class="main-button" id="nextBtn" onclick="nextQuestion()" disabled>
+            Next Question
+        </button>
+
+        <div id="result"></div>
+
+        <button class="main-button" id="saveScoreBtn"
+            onclick="saveScore()" style="display:none;">
+            Save My Score
+        </button>
+
+        <p id="saveMessage"></p>
+
+        <a href="index.html" class="back-link">← Back to Home</a>
+
+    </div>
+
+    <script>
+
+       
+const questionBank = [
+    { question: "Which language creates web page structure?", options: ["CSS", "HTML", "Python", "Java"], answer: 1 },
+    { question: "Which planet is known as the Red Planet?", options: ["Earth", "Jupiter", "Mars", "Venus"], answer: 2 },
+    { question: "How many days are in a week?", options: ["5", "6", "7", "8"], answer: 2 },
+    { question: "Which device is used to point and click?", options: ["Keyboard", "Mouse", "Printer", "Monitor"], answer: 1 },
+    { question: "What is the capital of Pakistan?", options: ["Lahore", "Karachi", "Islamabad", "Quetta"], answer: 2 },
+    { question: "Which language styles a web page?", options: ["HTML", "CSS", "SQL", "PHP"], answer: 1 },
+    { question: "How many sides does a triangle have?", options: ["2", "3", "4", "5"], answer: 1 },
+    { question: "Which company developed Java?", options: ["Microsoft", "Google", "Sun Microsystems", "Apple"], answer: 2 },
+    { question: "What does CPU stand for?", options: ["Central Processing Unit", "Computer Personal Unit", "Central Program Utility", "Control Processing User"], answer: 0 },
+    { question: "Which one is a database management system?", options: ["MySQL", "HTML", "CSS", "Photoshop"], answer: 0 },
+    { question: "Which symbol is used for comments in PHP?", options: ["//", "##", "<!--", "**"], answer: 0 },
+    { question: "Which data structure follows FIFO?", options: ["Stack", "Queue", "Tree", "Graph"], answer: 1 },
+    { question: "Which HTML tag creates a hyperlink?", options: ["<link>", "<a>", "<href>", "<url>"], answer: 1 },
+    { question: "What is 12 × 8?", options: ["86", "92", "96", "108"], answer: 2 },
+    { question: "Which language is mainly used for styling?", options: ["CSS", "PHP", "SQL", "C++"], answer: 0 },
+    { question: "Which keyword declares a constant in JavaScript?", options: ["var", "let", "const", "static"], answer: 2 },
+    { question: "Which database language retrieves data?", options: ["HTML", "SQL", "CSS", "XML"], answer: 1 },
+    { question: "How many bits are in one byte?", options: ["4", "8", "16", "32"], answer: 1 },
+    { question: "Which one is an operating system?", options: ["Windows", "MySQL", "HTML", "Java"], answer: 0 },
+    { question: "Which loop runs while a condition is true?", options: ["if", "while", "switch", "break"], answer: 1 }
+];
+
+let questions = [];
+let currentQuestion = 0;
+let score = 0;
+let streak = 0;
+let bestStreak = 0;
+let timeLeft = 15;
+let timerInterval;
+let answered = false;
+let difficulty = "easy";
+
+const difficultySettings = {
+    easy: { count: 10, time: 20, points: 10 },
+    medium: { count: 15, time: 15, points: 15 },
+    hard: { count: 20, time: 10, points: 20 }
+};
+
+function shuffle(array) {
+    return [...array].sort(() => Math.random() - 0.5);
+}
+
+function changeDifficulty(level, button) {
+    clearInterval(timerInterval);
+
+    difficulty = level;
+
+    document.querySelectorAll(".difficulty-btn").forEach(btn => {
+        btn.classList.remove("active");
+    });
+
+    if (button) button.classList.add("active");
+
+    startGame();
+}
+
+function startGame() {
+    clearInterval(timerInterval);
+
+    const settings = difficultySettings[difficulty];
+
+    questions = shuffle(questionBank).slice(0, settings.count);
+
+    currentQuestion = 0;
+    score = 0;
+    streak = 0;
+    bestStreak = 0;
+    timeLeft = settings.time;
+
+    document.getElementById("score").textContent = score;
+    document.getElementById("nextBtn").style.display = "inline-block";
+    document.getElementById("saveScoreBtn").style.display = "none";
+    document.getElementById("result").textContent = "";
+    document.getElementById("saveMessage").textContent = "";
+
+    loadQuestion();
+}
+
+function startTimer() {
+    clearInterval(timerInterval);
+
+    timeLeft = difficultySettings[difficulty].time;
+    document.getElementById("timer").textContent = timeLeft;
+
+    timerInterval = setInterval(() => {
+        timeLeft--;
+        document.getElementById("timer").textContent = timeLeft;
+
+        if (timeLeft <= 0) {
+            clearInterval(timerInterval);
+
+            if (!answered) {
+                answered = true;
+                streak = 0;
+
+                document.getElementById("feedback").textContent = "⏰ Time is up!";
+                disableOptions();
+                document.getElementById("nextBtn").disabled = false;
+            }
+        }
+    }, 1000);
+}
+
+function loadQuestion() {
+    answered = false;
+
+    document.getElementById("questionNumber").textContent =
+        currentQuestion + 1;
+
+    document.getElementById("question").textContent =
+        questions[currentQuestion].question;
+
+    document.getElementById("feedback").textContent = "";
+    document.getElementById("nextBtn").disabled = true;
+
+    const optionsContainer = document.getElementById("options");
+    optionsContainer.innerHTML = "";
+
+    questions[currentQuestion].options.forEach((option, index) => {
+        const button = document.createElement("button");
+
+        button.className = "option";
+        button.textContent = option;
+        button.onclick = () => checkAnswer(index, button);
+
+        optionsContainer.appendChild(button);
+    });
+
+    startTimer();
+}
+
+function checkAnswer(selected, selectedButton) {
+    if (answered) return;
+
+    answered = true;
+    clearInterval(timerInterval);
+
+    const correctAnswer = questions[currentQuestion].answer;
+    const settings = difficultySettings[difficulty];
+
+    if (selected === correctAnswer) {
+        streak++;
+        bestStreak = Math.max(bestStreak, streak);
+
+        const streakBonus = streak >= 3 ? 5 : 0;
+        const timeBonus = Math.floor(timeLeft / 5) * 2;
+        const earnedPoints = settings.points + streakBonus + timeBonus;
+
+        score += earnedPoints;
+
+        document.getElementById("score").textContent = score;
+        selectedButton.classList.add("correct");
+
+        document.getElementById("feedback").textContent =
+            `🎉 Correct! +${earnedPoints} points` +
+            (streak >= 3 ? " 🔥 Streak Bonus!" : "");
+    } else {
+        streak = 0;
+        selectedButton.classList.add("wrong");
+
+        document.getElementById("feedback").textContent =
+            "❌ Wrong answer!";
+    }
+
+    const buttons = document.querySelectorAll(".option");
+    buttons[correctAnswer].classList.add("correct");
+
+    disableOptions();
+    document.getElementById("nextBtn").disabled = false;
+}
+
+function disableOptions() {
+    document.querySelectorAll(".option").forEach(button => {
+        button.disabled = true;
+    });
+}
+
+function nextQuestion() {
+    if (!answered) return;
+
+    currentQuestion++;
+
+    if (currentQuestion < questions.length) {
+        loadQuestion();
+    } else {
+        finishQuiz();
+    }
+}
+
+function finishQuiz() {
+    clearInterval(timerInterval);
+
+    document.getElementById("question").textContent = "Quiz Completed! 🎉";
+    document.getElementById("options").innerHTML = "";
+    document.getElementById("feedback").textContent = "";
+    document.getElementById("nextBtn").style.display = "none";
+    document.getElementById("timer").textContent = "0";
+
+    document.getElementById("result").textContent =
+        `Final Score: ${score} | Best Streak: ${bestStreak}`;
+
+    document.getElementById("saveScoreBtn").style.display = "inline-block";
+}
+
+async function saveScore() {
+    const params = new URLSearchParams(window.location.search);
+    const gameId = params.get("game_id");
+
+    const button = document.getElementById("saveScoreBtn");
+    const message = document.getElementById("saveMessage");
+
+    if (!gameId) {
+        message.textContent = "Game ID missing!";
+        return;
+    }
+
+    button.disabled = true;
+    message.textContent = "Saving score...";
+
+    const formData = new FormData();
+    formData.append("game_id", gameId);
+    formData.append("score", score);
+
+    try {
+        const response = await fetch("../backend/scores/save_score.php", {
+            method: "POST",
+            credentials: "same-origin",
+            body: formData
+        });
+
+        const result = await response.json();
+        message.textContent = result.message;
+
+        if (!response.ok || !result.success) {
+            button.disabled = false;
+        } else {
+            message.textContent = "✅ Score saved successfully!";
+        }
+    } catch (error) {
+        message.textContent = "Unable to save score.";
+        button.disabled = false;
+    }
+}
+
+loadQuestion();
+
+
+    </script>
+
+</body>
+</html>

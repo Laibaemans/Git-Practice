@@ -1,0 +1,135 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Friends | GameZone Arena</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/friends.css">
+</head>
+<body>
+
+    <header class="site-header">
+        <a href="index.html" class="brand">
+            <span>GAMEZONE</span> ARENA
+        </a>
+
+        <nav class="desktop-nav">
+            <a href="index.html">Home</a>
+            <a href="index.html#games">Games</a>
+            <a href="friends.html" class="active">Friends</a>
+        </nav>
+
+        <div class="header-actions">
+            <a href="index.html" class="friends-home-btn">Back to Home</a>
+        </div>
+    </header>
+
+    <main class="friends-page">
+
+        <section class="friends-heading">
+            <span class="friends-tag">GAMING COMMUNITY</span>
+            <h1>Friends <span>Hub</span></h1>
+            <p>Find players, build your squad and connect with friends.</p>
+        </section>
+
+        <section class="friends-stats">
+            <div class="friends-stat-card">
+                <span class="stat-icon">👥</span>
+                <div>
+                    <h3 id="totalFriends">0</h3>
+                    <p>My Friends</p>
+                </div>
+            </div>
+
+            <div class="friends-stat-card">
+                <span class="stat-icon">📩</span>
+                <div>
+                    <h3 id="pendingRequests">0</h3>
+                    <p>Pending Requests</p>
+                </div>
+            </div>
+
+            <div class="friends-stat-card">
+                <span class="stat-icon">🟢</span>
+                <div>
+                    <h3 id="onlineFriends">0</h3>
+                    <p>Online Friends</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="friends-panel">
+
+            <div class="friends-search-area">
+                <div>
+                    <span class="friends-tag">DISCOVER PLAYERS</span>
+                    <h2>Find Players</h2>
+                    <p>Search by username and send a friend request.</p>
+                </div>
+
+                <div class="friends-search-box">
+                    <input
+                        type="search"
+                        id="playerSearch"
+                        placeholder="Search players..."
+                        autocomplete="off"
+                    >
+                    <button id="searchPlayersBtn" type="button">Search</button>
+                </div>
+            </div>
+
+            <div id="searchResults" class="friends-grid">
+                <div class="friends-empty">
+                    Search for players to find your next gaming partner.
+                </div>
+            </div>
+
+        </section>
+
+        <section class="friends-panel">
+
+            <div class="friends-section-heading">
+                <div>
+                    <span class="friends-tag">YOUR INVITATIONS</span>
+                    <h2>Friend Requests</h2>
+                </div>
+                <span class="friends-count" id="requestCount">0</span>
+            </div>
+
+            <div id="receivedRequests" class="friends-grid">
+                <div class="friends-empty">Loading friend requests...</div>
+            </div>
+
+        </section>
+
+        <section class="friends-panel">
+
+            <div class="friends-section-heading">
+                <div>
+                    <span class="friends-tag">YOUR GAMING SQUAD</span>
+                    <h2>My Friends</h2>
+                </div>
+                <span class="friends-count" id="friendsCount">0</span>
+            </div>
+
+            <div id="friendsList" class="friends-grid">
+                <div class="friends-empty">Loading your friends...</div>
+            </div>
+
+        </section>
+
+        <div id="friendsMessage" class="friends-message" role="status"></div>
+
+    </main>
+
+    <footer class="site-footer">
+        <p>© 2026 GameZone Arena. All rights reserved.</p>
+    </footer>
+
+    <script src="js/friends.js"></script>
+
+</body>
+</html>

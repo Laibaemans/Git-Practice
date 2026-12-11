@@ -1,0 +1,870 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090b18">
+
+<title>Player Profile | GameZone Arena</title>
+
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/pages.css">
+
+<style>
+/* ================================
+   PROFILE PAGE DESIGN
+================================ */
+
+body {
+    background:
+        radial-gradient(ellipse at 12% 0%, #382064 0, transparent 35%),
+        radial-gradient(ellipse at 90% 40%, #25154b 0, transparent 35%),
+        #090b18;
+    color: #f5f3ff;
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+}
+
+/* MAIN CONTAINER */
+
+.profile-shell {
+    width: min(100% - 36px, 850px);
+    margin: 35px auto 65px;
+}
+
+/* MAIN PROFILE CARD */
+
+.profile-card {
+    background: linear-gradient(145deg, #171a34, #101326);
+    border: 1px solid #a78bfa35;
+    border-radius: 20px;
+    padding: 28px;
+    box-shadow: 0 20px 55px #0006;
+}
+
+/* ================================
+   PROFILE HEADER
+================================ */
+
+.profile-header {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid #ffffff12;
+}
+
+.avatar-wrap {
+    width: 105px;
+    height: 105px;
+    position: relative;
+    flex-shrink: 0;
+}
+
+.avatar-fallback {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    font-size: 38px;
+    background: linear-gradient(145deg, #493078, #171b38);
+    border: 3px solid #a78bfa;
+    box-shadow: 0 0 0 5px #8b5cf622;
+}
+
+.avatar-image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+    display: block;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #a78bfa;
+    box-shadow: 0 0 0 5px #8b5cf622;
+}
+
+.avatar-image[hidden],
+.avatar-fallback[hidden] {
+    display: none !important;
+}
+
+.avatar-edit {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    z-index: 5;
+    width: 31px;
+    height: 31px;
+    border-radius: 50%;
+    border: 2px solid #fff;
+    background: linear-gradient(135deg, #a855f7, #6d28d9);
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    transition: .2s;
+}
+
+.avatar-edit:hover {
+    transform: scale(1.1);
+}
+
+.profile-heading {
+    flex: 1;
+    min-width: 0;
+}
+
+.profile-heading h1 {
+    font-size: clamp(23px, 3vw, 30px);
+    margin: 0 0 7px;
+    overflow-wrap: anywhere;
+}
+
+.profile-subtitle {
+    color: #a6a9c4;
+    font-size: 13px;
+    margin: 0 0 12px;
+}
+
+.membership-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #8b5cf620;
+    border: 1px solid #a78bfa55;
+    color: #c4b5fd;
+    border-radius: 20px;
+    padding: 6px 11px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .3px;
+}
+
+/* ================================
+   SECTION HEADINGS
+================================ */
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 25px 0 13px;
+}
+
+.section-heading h2 {
+    font-size: 16px;
+    color: #f5f3ff;
+    margin: 0;
+    font-weight: 700;
+}
+
+.section-heading span {
+    color: #9296b4;
+    font-size: 11px;
+}
+
+/* ================================
+   INFORMATION CARDS
+================================ */
+
+.profile-info {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.info-box {
+    min-width: 0;
+    background: #ffffff07;
+    border: 1px solid #a78bfa25;
+    border-radius: 12px;
+    padding: 14px;
+    transition: .2s;
+}
+
+.info-box:hover {
+    background: #ffffff0c;
+    border-color: #a78bfa65;
+    transform: translateY(-2px);
+}
+
+.info-label {
+    display: block;
+    color: #a78bfa;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .9px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+}
+
+.info-value {
+    display: block;
+    color: #e9e6ff;
+    font-size: 13px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+/* ================================
+   STATISTICS
+================================ */
+
+.profile-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.stat-box {
+    text-align: center;
+    background: linear-gradient(145deg, #202343, #171a32);
+    border: 1px solid #a78bfa28;
+    border-radius: 13px;
+    padding: 17px 8px;
+    transition: .2s;
+}
+
+.stat-box:hover {
+    transform: translateY(-3px);
+    border-color: #a78bfa75;
+    box-shadow: 0 8px 20px #0003;
+}
+
+.stat-icon {
+    font-size: 19px;
+    margin-bottom: 8px;
+}
+
+.stat-box h2 {
+    font-size: 23px;
+    color: #fff;
+    margin: 0 0 5px;
+    font-weight: 800;
+}
+
+.stat-box p {
+    font-size: 11px;
+    color: #a6a9c4;
+    margin: 0;
+}
+
+/* ================================
+   ACTION BUTTONS
+================================ */
+
+.profile-actions {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid #ffffff12;
+}
+
+.profile-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    border: 1px solid #c4b5fd55;
+    padding: 11px 18px;
+    border-radius: 10px;
+    background: linear-gradient(110deg, #8b5cf6, #5b21b6);
+    color: white;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    transition: .2s;
+}
+
+.profile-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 18px #8b5cf655;
+}
+
+.logout-btn {
+    background: #ffffff08;
+    border: 1px solid #ffffff25;
+    color: #d4d4e8;
+}
+
+.logout-btn:hover {
+    background: #ef444420;
+    border-color: #ef444477;
+}
+
+/* ================================
+   UPLOAD MESSAGE
+================================ */
+
+.upload-hint {
+    font-size: 11px;
+    color: #9296b4;
+    margin: 9px 0 0;
+}
+
+#profileMessage {
+    min-height: 18px;
+    color: #86efac;
+    font-size: 12px;
+    margin: 14px 0 0;
+}
+
+#avatarPicker {
+    display: none !important;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* ================================
+   RESPONSIVE DESIGN
+================================ */
+
+@media(max-width: 650px) {
+
+    .profile-shell {
+        width: min(100% - 24px, 500px);
+        margin-top: 22px;
+    }
+
+    .profile-card {
+        padding: 20px;
+    }
+
+    .profile-header {
+        gap: 16px;
+    }
+
+    .avatar-wrap {
+        width: 85px;
+        height: 85px;
+    }
+
+    .avatar-fallback {
+        font-size: 32px;
+    }
+
+    .profile-info {
+        grid-template-columns: 1fr;
+        gap: 9px;
+    }
+
+    .info-box {
+        padding: 12px;
+    }
+
+    .profile-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media(max-width: 380px) {
+
+    .profile-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .profile-stats {
+        gap: 9px;
+    }
+
+    .profile-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .profile-btn {
+        width: 100%;
+        box-sizing: border-box;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ================================
+     HEADER
+================================ -->
+
+<header class="site-header">
+    <a class="brand" href="index.html">
+        <span class="brand-mark">G<span>✦</span></span>
+        <span>
+            GAMEZONE <b>ARENA</b>
+            <small>PLAYER PROFILE</small>
+        </span>
+    </a>
+
+    <a class="secondary-cta" href="index.html">← Dashboard</a>
+</header>
+
+
+<!-- ================================
+     PROFILE CONTENT
+================================ -->
+
+<main class="profile-shell">
+
+<section class="profile-card">
+
+    <!-- PROFILE HEADER -->
+
+    <div class="profile-header">
+
+        <div class="avatar-wrap">
+
+            <div id="avatarFallback" class="avatar-fallback">
+                🎮
+            </div>
+
+            <img
+                id="avatarImage"
+                class="avatar-image"
+                alt="Profile picture"
+                hidden
+            >
+
+            <button
+                class="avatar-edit"
+                type="button"
+                id="chooseAvatar"
+                aria-label="Choose profile picture"
+                title="Change profile picture"
+            >
+                ✎
+            </button>
+
+        </div>
+
+        <input
+            type="file"
+            id="avatarPicker"
+            accept="image/png,image/jpeg,image/webp"
+            hidden
+        >
+
+        <div class="profile-heading">
+
+            <h1 id="profileName">Loading Profile...</h1>
+
+            <p class="profile-subtitle" id="profileSubtitle">
+                Player identity in GameZone Arena
+            </p>
+
+            <span class="membership-badge">
+                ✦ <span id="role">Loading...</span>
+            </span>
+
+            <p class="upload-hint" id="uploadHint">
+                JPG, PNG or WEBP · Maximum 2 MB
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- PLAYER INFORMATION -->
+
+    <div class="section-heading">
+        <h2>Player Information</h2>
+        <span>Account details</span>
+    </div>
+
+    <div class="profile-info">
+
+        <div class="info-box">
+            <span class="info-label">Username</span>
+            <span class="info-value" id="username">Loading...</span>
+        </div>
+
+        <div class="info-box" id="emailInfo">
+            <span class="info-label">Email Address</span>
+            <span class="info-value" id="email">Loading...</span>
+        </div>
+
+        <div class="info-box">
+            <span class="info-label">Membership</span>
+            <span class="info-value" id="membershipValue">Loading...</span>
+        </div>
+
+    </div>
+
+
+    <!-- PLAYER STATISTICS -->
+
+    <div class="section-heading">
+        <h2>Gaming Statistics</h2>
+        <span>Your achievements</span>
+    </div>
+
+    <div class="profile-stats">
+
+        <div class="stat-box">
+            <div class="stat-icon">🎮</div>
+            <h2 id="gamesPlayed">0</h2>
+            <p>Games Played</p>
+        </div>
+
+        <div class="stat-box">
+            <div class="stat-icon">⚡</div>
+            <h2 id="totalXP">0</h2>
+            <p>Total XP</p>
+        </div>
+
+        <div class="stat-box">
+            <div class="stat-icon">🏆</div>
+            <h2 id="totalBadges">0</h2>
+            <p>Unlocked Badges</p>
+        </div>
+
+        <div class="stat-box">
+            <div class="stat-icon">👥</div>
+            <h2 id="totalFriends">0</h2>
+            <p>Total Friends</p>
+        </div>
+
+    </div>
+
+
+    <!-- PROFILE ACTIONS -->
+
+    <div class="profile-actions">
+
+        <a href="index.html#games" class="profile-btn">
+            🎮 Explore Games
+        </a>
+
+        <button
+            id="logoutBtn"
+            class="profile-btn logout-btn"
+            type="button"
+        >
+            ↪ Logout
+        </button>
+
+    </div>
+
+    <p id="profileMessage" role="status"></p>
+
+</section>
+</main>
+
+
+<!-- ================================
+     JAVASCRIPT
+================================ -->
+
+<script>
+
+const msg = document.getElementById("profileMessage");
+const picker = document.getElementById("avatarPicker");
+const avatar = document.getElementById("avatarImage");
+const fallback = document.getElementById("avatarFallback");
+
+const chooseAvatar = document.getElementById("chooseAvatar");
+const uploadHint = document.getElementById("uploadHint");
+const emailInfo = document.getElementById("emailInfo");
+const logoutBtn = document.getElementById("logoutBtn");
+
+let isOwnProfile = false;
+
+
+/* SHOW PROFILE IMAGE */
+
+function showAvatar(path) {
+
+    if (path) {
+
+        avatar.onload = function() {
+            avatar.hidden = false;
+            fallback.hidden = true;
+        };
+
+        avatar.onerror = function() {
+            avatar.hidden = true;
+            fallback.hidden = false;
+        };
+
+        avatar.src = path + "?v=" + Date.now();
+
+    } else {
+
+        avatar.removeAttribute("src");
+        avatar.hidden = true;
+        fallback.hidden = false;
+
+    }
+}
+
+
+/* DISPLAY PROFILE DATA */
+
+function displayProfile(user) {
+
+    document.getElementById("profileName").textContent =
+        user.username || "Player";
+
+    document.getElementById("username").textContent =
+        user.username || "Unknown";
+
+    const membership =
+        user.role === "admin" ? "Administrator" : "GameZone Player";
+
+    document.getElementById("role").textContent = membership;
+
+    document.getElementById("membershipValue").textContent =
+        membership;
+
+    document.getElementById("gamesPlayed").textContent =
+        user.games_played ?? 0;
+
+    document.getElementById("totalXP").textContent =
+        user.xp ?? 0;
+
+    document.getElementById("totalBadges").textContent =
+        user.unlocked_badges ?? 0;
+
+    document.getElementById("totalFriends").textContent =
+        user.total_friends ?? 0;
+
+    showAvatar(user.avatar_path);
+}
+
+
+/* PROFILE MODE */
+
+function setProfileMode(own) {
+
+    isOwnProfile = own;
+
+    chooseAvatar.hidden = !own;
+    picker.disabled = !own;
+    uploadHint.hidden = !own;
+    logoutBtn.hidden = !own;
+    emailInfo.hidden = !own;
+
+    document.getElementById("profileSubtitle").textContent =
+        own
+            ? "Your player identity in GameZone Arena"
+            : "Player profile in GameZone Arena";
+}
+
+
+/* LOAD PROFILE */
+
+async function loadProfile() {
+
+    try {
+
+        const params = new URLSearchParams(window.location.search);
+        const playerId = params.get("id");
+
+        let apiUrl;
+
+        if (playerId !== null) {
+
+            if (!/^[1-9]\d*$/.test(playerId)) {
+                throw new Error("Invalid player ID.");
+            }
+
+            setProfileMode(false);
+
+            apiUrl =
+                "../backend/users/public_profile.php?id=" +
+                encodeURIComponent(playerId);
+
+        } else {
+
+            setProfileMode(true);
+
+            apiUrl = "../backend/users/profile.php";
+        }
+
+        const response = await fetch(apiUrl, {
+            method: "GET",
+            credentials: "same-origin",
+            cache: "no-store"
+        });
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+
+            if (response.status === 401) {
+                location.href = "login.html";
+                return;
+            }
+
+            throw new Error(
+                data.message || "Profile could not be loaded."
+            );
+        }
+
+        const user = data.user;
+
+        if (!user) {
+            throw new Error("Player information not found.");
+        }
+
+        displayProfile(user);
+
+        if (isOwnProfile) {
+            document.getElementById("email").textContent =
+                user.email || "Not available";
+        }
+
+    } catch (error) {
+
+        console.error("Profile Error:", error);
+
+        msg.textContent =
+            error.message || "Unable to load profile. Please try again.";
+
+        document.getElementById("profileName").textContent =
+            "Profile Unavailable";
+    }
+}
+
+
+/* PENCIL BUTTON OPENS FILE PICKER */
+
+chooseAvatar.addEventListener("click", function() {
+
+    if (isOwnProfile) {
+        picker.click();
+    }
+
+});
+
+
+/* UPLOAD PROFILE IMAGE */
+
+picker.addEventListener("change", async function() {
+
+    if (!isOwnProfile) return;
+
+    const file = picker.files[0];
+
+    if (!file) return;
+
+    const allowedTypes = [
+        "image/jpeg",
+        "image/png",
+        "image/webp"
+    ];
+
+    if (!allowedTypes.includes(file.type)) {
+        msg.textContent = "Please select a JPG, PNG or WEBP image.";
+        picker.value = "";
+        return;
+    }
+
+    if (file.size > 2 * 1024 * 1024) {
+        msg.textContent = "Image must be smaller than 2 MB.";
+        picker.value = "";
+        return;
+    }
+
+    const preview = URL.createObjectURL(file);
+
+    avatar.onload = function() {
+        URL.revokeObjectURL(preview);
+    };
+
+    avatar.src = preview;
+    avatar.hidden = false;
+    fallback.hidden = true;
+
+    msg.textContent = "Uploading picture...";
+
+    const formData = new FormData();
+    formData.append("avatar", file);
+
+    try {
+
+        const response = await fetch(
+            "../backend/users/upload_avatar.php",
+            {
+                method: "POST",
+                body: formData,
+                credentials: "same-origin"
+            }
+        );
+
+        const data = await response.json();
+
+        msg.textContent = data.message || "";
+
+        if (data.success) {
+            showAvatar(data.avatar_path);
+        } else {
+            await loadProfile();
+        }
+
+    } catch (error) {
+
+        console.error(error);
+        msg.textContent = "Upload failed. Please try again.";
+        await loadProfile();
+
+    }
+
+    picker.value = "";
+
+});
+
+
+/* LOGOUT */
+
+logoutBtn.addEventListener("click", async function() {
+
+    if (!isOwnProfile) return;
+
+    try {
+
+        const response = await fetch(
+            "../backend/auth/logout.php",
+            {
+                method: "POST",
+                credentials: "same-origin"
+            }
+        );
+
+        const data = await response.json();
+
+        if (data.success) {
+            location.href = "login.html";
+        } else {
+            msg.textContent = data.message || "Logout failed.";
+        }
+
+    } catch (error) {
+
+        console.error(error);
+        msg.textContent = "Logout failed. Please try again.";
+
+    }
+
+});
+
+
+/* INITIALIZE */
+
+loadProfile();
+
+</script>
+
+</body>
+</html>
